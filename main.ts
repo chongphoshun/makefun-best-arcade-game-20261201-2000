@@ -7,6 +7,11 @@
 // never from process.cwd(). Outside the grader, MAKEFUN_OUTPUT_DIR stands
 // in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
+// One hard constraint: the output directory itself is never removed or
+// renamed by this program. In the grader it is a root-owned mount point,
+// so deleting it fails the whole run; only its contents are ever cleared
+// (see emptyOutputDir below).
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -98,10 +103,20 @@ function preflight(root: string): string[] {
   return problems;
 }
 
+// Clear out a previous run's leftovers without ever touching the output
+// directory itself: on the grader /output is a mount point owned by root,
+// so removing or renaming it fails with EACCES. Instead, make sure the
+// directory exists, then delete only the entries inside it, one by one.
+function emptyOutputDir(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  for (const child of readdirSync(dir)) {
+    rmSync(join(dir, child), { recursive: true, force: true });
+  }
+}
+
 // Wipe the output first: the grader runs this twice, and a stale screenshot
 // or game file from an earlier run must never survive into the new output.
-rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
+emptyOutputDir(outDir);
 copyTree(join(repoRoot, 'game'), join(outDir, 'game'));
 if (existsSync(join(repoRoot, 'screenshots'))) {
   copyTree(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
