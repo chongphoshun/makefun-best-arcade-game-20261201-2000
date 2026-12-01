@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARFORGE HARVEST — arcade catcher</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #04060f;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Courier New", monospace;
+  }
+  #wrap { text-align: center; }
+  canvas {
+    display: block;
+    width: min(1280px, 96vw);
+    max-height: calc(100vh - 44px);
+    aspect-ratio: 1280 / 480;
+    image-rendering: auto;
+    border: 1px solid rgba(53, 240, 255, 0.25);
+    box-shadow: 0 0 42px rgba(53, 240, 255, 0.12);
+    cursor: crosshair;
+    background: #04060f;
+  }
+  #foot {
+    color: #5f7ea6; font-size: 12px; letter-spacing: 1px;
+    margin-top: 10px;
+  }
+  #foot b { color: #9fd8ff; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="480"></canvas>
+  <div id="foot"><b>STARFORGE HARVEST</b> — MOUSE / ARROW KEYS TO FLY &nbsp;•&nbsp; CATCH SHARDS &nbsp;•&nbsp; DODGE MINES &amp; DRONES &nbsp;•&nbsp; ENTER TO LAUNCH, R TO RESTART</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
