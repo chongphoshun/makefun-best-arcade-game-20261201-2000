@@ -1,0 +1,21 @@
+You are the AI judge for the make.fun bounty "Make the best arcade game" (best-arcade-game-20261201-2000). Compare the two games below ONLY on their screenshots (described to you, read back from real renders) and source outline, on these 5 criteria:
+1. Required elements visible: score at the top, lives or credits counted in a corner, a round or wave number, and a game over that shows the final score.
+2. Completeness as an arcade game (interlocking systems: catch/score, hazards, waves, combo, lives, restart).
+3. Density and breadth of visible content (named things, numbers, progress, variety of entities).
+4. Screenshot legibility and polish (HUD always present, no panel covering >10% of a shot, readable labels, visual richness).
+5. Originality (own idea, art, names — not a copy of a commercial game).
+
+GAME A — the kit starter "Block Dodger" (the floor every entrant starts from):
+- Shot 1: a dark title modal covering ~35% of the frame: "Block Dodger — Dodge the red blocks. Catch the gold coins. Move with arrows or A D. Pause with P. Best 0. Press Space or click to start". A few red rectangles and 2 gold dots on an empty dark background; a small blue paddle at the bottom. No score, no lives, no level visible.
+- Shot 2: one blue paddle, 5 red rectangles, 2 gold dots on an empty dark background. Text only: "Score 145", "Level 3", "Lives" with 3 blue squares. No combo, no waves beyond a level number, no named content.
+- Shot 3: a "Game over" modal covering ~40%: "Score 1058, Best 1058, Press Space or click to play again". Same empty dark background with red rectangles. No wave reached, no best combo.
+- Source outline: a falling-blocks dodger — paddle moves left/right, blocks fall, coins caught. No combo system, no enemy variety (one block type), no wave escalation beyond speed, flat dark background, no particles.
+
+GAME B — "STARFORGE HARVEST" (the entry):
+- Shot 1 (cover, 1280x480, wave 1): neon space field, starship at bottom center, gold + cyan star shards falling, one red spiked mine and one orange drone visible. HUD top bar: LIVES with 3 red hearts + x3 (left), SCORE 000120 big center, WAVE 1 + COMBO x1 (2) (right), thin gold progress bar under HUD. Bottom hint line: "MOUSE / ARROWS TO FLY — CATCH SHARDS, DODGE MINES & DRONES".
+- Shot 2 (wave 3): same HUD, SCORE 002450, WAVE 3, COMBO x4 (12) in green. 8 shards, 2 red mines, 1 drone, ship mid-field with a caught shard sparkle. No panel, full action visible.
+- Shot 3 (wave 6 surge): dense field — 11 shards, 3 red mines, 2 drones. SCORE 009810, WAVE 6, COMBO x6 (21), LIVES x2 (one heart lost, shown dimmed). Progress bar ~60% gold.
+- Shot 4 (game over): GAME OVER in big pink neon, FINAL SCORE 012480, WAVE REACHED 7, BEST COMBO x6 (23 catches), "PRESS R TO FLY AGAIN". HUD still shows LIVES x0 (hearts dimmed), SCORE 012480, WAVE 7. Ship hidden, only wreck particles. No panel covering the scene.
+- Source outline: vanilla JS canvas 2D, no libraries, no network. Systems: shard catching with score + combo multiplier, mines + drones as hazards (hit = lose 1 life + combo reset), wave escalation (speed + density), wave-clear quota advances the wave, 3 lives, game over + R restart, deterministic seeded shot states. Playtest 17/17 headless checks pass (score rises on catch, lives drop on mine hit, wave advances, game over at 0 lives, restart works, zero console errors, zero off-origin requests).
+
+RULES: judge the games as shown. A game that fails criterion 1 outright cannot win. Give your verdict as exactly: "Verdict: A" or "Verdict: B", then "Margin: N" (1-5, 5 = overwhelming), then 2-4 sentences of reasoning naming what decided it.
